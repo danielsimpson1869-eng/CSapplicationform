@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connected Solutions Group - Student Application</title>
+  <style>
+    /* Reset & Base */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background: #f0f4f8; color: #333; display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:20px; }
+
+    /* Header */
+    header { text-align:center; margin-bottom:30px; }
+    h1 { color:#007BFF; font-size:2rem; margin-bottom:10px; }
+    p { max-width:600px; margin:0 auto; font-size:1rem; line-height:1.5; }
+
+    /* Form */
+    form { background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); width:100%; max-width:500px; }
+    label { display:block; margin-bottom:5px; font-weight:bold; }
+    input, select, textarea { width:100%; padding:12px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px; font-size:1rem; }
+    button { width:100%; padding:14px; background:#007BFF; color:white; border:none; border-radius:6px; font-size:1.1rem; cursor:pointer; transition: background 0.3s; }
+    button:hover { background:#0056b3; }
+
+    /* Success Message */
+    .success-message { display:none; text-align:center; font-weight:bold; color:green; margin-bottom:20px; }
+
+    /* Footer */
+    footer { margin-top:30px; font-size:0.9rem; color:#555; text-align:center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Apply to Connected Solutions Group</h1>
+    <p>Join our team as a part-time remote student assistant. Flexible hours and full training provided! Fill out the form below to get started.</p>
+  </header>
+
+  <div class="success-message" id="successMessage">Thank you! Your application has been submitted.</div>
+
+  <form id="applicationForm">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="123-456-7890" required>
+
+    <label for="school">College / University</label>
+    <input type="text" id="school" name="school" placeholder="Your school" required>
+
+    <label for="year">Year of Study</label>
+    <select id="year" name="year" required>
+      <option value="">Select your year</option>
+      <option value="freshman">Freshman</option>
+      <option value="sophomore">Sophomore</option>
+      <option value="junior">Junior</option>
+      <option value="senior">Senior</option>
+      <option value="graduate">Graduate</option>
+    </select>
+
+    <label for="experience">Previous Experience (Optional)</label>
+    <textarea id="experience" name="experience" rows="4" placeholder="Any prior work or skills you’d like to share"></textarea>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <footer>
+    &copy; 2025 Connected Solutions Group. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('applicationForm');
+    const successMessage = document.getElementById('successMessage');
+    const googleScriptURL = 'YOUR_WEB_APP_URL_HERE'; // Replace with your Google Apps Script Web App URL
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = {
+        fullName: form.fullName.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        school: form.school.value,
+        year: form.year.value,
+        experience: form.experience.value
+      };
+
+      try {
+        const response = await fetch(googleScriptURL, {
+          method: 'POST',
+          body: JSON.stringify(formData),
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (response.ok) {
+          successMessage.style.display = 'block';
+          form.reset();
+        } else {
+          alert('Submission failed. Please try again.');
+        }
+      } catch (err) {
+        alert('Error submitting form.');
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+</html>
